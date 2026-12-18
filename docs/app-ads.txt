@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# app-ads.txt — 땡처리 레이더 (com.monogrid.ttangradar) AdMob 승인 판매자 파일
+#
+# [게시 위치 — GitHub Pages · databizexpert/ttang-radar 저장소]
+#   · https://databizexpert.github.io/ttang-radar/app-ads.txt
+#     (저장소의 docs/app-ads.txt 그대로 배포, GitHub Pages Source = /docs)
+#   · Play Console > 스토어 등록정보 > 웹사이트 에 https://databizexpert.github.io/ttang-radar/ 입력
+#   · AdMob 콘솔 > 앱 > app-ads.txt 에서 확인 상태 확인 (반영까지 수일~수 주 소요)
+#
+# [형식] <광고 네트워크 도메인>, <게시자 계정 ID>, <DIRECT/RESELLER>, <인증 기관 TAG ID>
+#   Google AdMob 의 인증 기관 TAG ID 는 항상 f08c47fec0942fa0 입니다.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ↓↓↓ 배포 전 아래 줄의 pub-0000000000000000 을 실제 AdMob 게시자 ID 로 교체하세요 ↓↓↓
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

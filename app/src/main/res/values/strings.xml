@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">땡처리 레이더</string>
+
+    <!--
+      광고 단위 ID 는 app/build.gradle.kts 에서 BuildConfig 로 주입합니다.
+      · 배포용 교체: 프로젝트 루트의 local.properties
+          ADMOB_APP_ID / ADMOB_BANNER_ID / ADMOB_INTERSTITIAL_ID
+        또는 GitHub Actions Secrets(같은 이름) 로 설정.
+      · 기본값은 Google AdMob 공식 테스트 ID 입니다.
+    -->
+
+    <!-- 카테고리 탭 -->
+    <string name="tab_all">전체</string>
+    <string name="tab_overseas_hotel">해외숙소 3성+</string>
+    <string name="tab_hotel">국내숙소 3성+</string>
+    <string name="tab_flight">항공권</string>
+    <string name="tab_ticket">입장권</string>
+    <string name="tab_etc">기타</string>
+    <string name="tab_saved">찜한 딜</string>
+
+    <!-- 액션 -->
+    <string name="action_refresh">새로고침</string>
+    <string name="action_save">찜하기</string>
+    <string name="action_unsave">찜 해제</string>
+    <string name="action_open_deal">최저가 딜 보러가기</string>
+    <string name="action_detail">자세히 보기</string>
+
+    <!-- 안내 문구 -->
+    <string name="detail_external_notice">외부 예약 사이트(Chrome 커스텀 탭)로 이동합니다. 결제·예약은 해당 사이트에서 진행됩니다.</string>
+    <string name="empty_saved">아직 찜한 딜이 없습니다.\n카드 오른쪽 하트(♡)를 눌러 저장해 보세요.</string>
+    <string name="empty_deals">표시할 딜이 없습니다.\n새로고침을 눌러 다시 불러와 보세요.</string>
+</resources>

@@ -1,0 +1,23 @@
+# Gradle / Android
+.gradle/
+.gradle-local/
+build/
+**/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로컬 빌드 검증용 임시 폴더
+.local-build/

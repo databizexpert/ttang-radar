@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# local.properties.example
+#   이 파일을 복사해 프로젝트 루트에 `local.properties` 로 저장한 뒤 값을 채우세요.
+#   (local.properties 는 .gitignore 로 제외되어 GitHub 에 올라가지 않습니다.)
+#
+#   ★ 값이 비어 있으면 app/build.gradle.kts 의 기본값(Google AdMob 공식 "테스트 ID" ,
+#     피드 URL https://databizexpert.github.io/ttang-radar/deals.json )이 그대로 사용됩니다.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# [Android SDK 경로] 로컬 Android Studio 에서 빌드할 때만 필요 (GitHub Actions 에서는 불필요)
+# sdk.dir=/Users/yourname/Library/Android/sdk
+# sdk.dir=C\:\\Users\\yourname\\AppData\\Local\\Android\\Sdk
+
+# ── Google AdMob 배포용 ID (AdMob 콘솔 > 앱 > 광고 단위에서 확인) ─────────────
+# 앱 ID: AndroidManifest 의 com.google.android.gms.ads.APPLICATION_ID 로 주입됨
+ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713
+# 하단 고정 배너 광고 단위 ID
+ADMOB_BANNER_ID=ca-app-pub-3940256099942544/6300978111
+# 전면(Interstitial) 광고 단위 ID — 3회당 1회 노출
+ADMOB_INTERSTITIAL_ID=ca-app-pub-3940256099942544/1033173712
+
+# ── 딜 피드(원격 JSON) 주소 ────────────────────────────────────────────────────
+# 응답 형식: [{"id","category","title","stars","location","deal_price","orig_price",
+#              "discount","schedule","source","url","note"}, ...]
+# category 값: overseas_hotel | hotel | flight | ticket | etc
+FEED_URL=https://databizexpert.github.io/ttang-radar/deals.json
+
+# ── 전면 광고 빈도 제한 (N회 이벤트당 1회, 기본 3) ────────────────────────────
+INTERSTITIAL_FREQUENCY=3

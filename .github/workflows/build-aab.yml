@@ -1,0 +1,128 @@
+name: Build Release AAB (TtangRadar)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 땡처리 레이더 (com.monogrid.ttangradar) 릴리스 빌드 워크플로
+#
+#  · 트리거 : main/master 브랜치 push, 또는 Actions 탭에서 수동 실행(workflow_dispatch)
+#  · 결과물 : app-release.aab (Play Console 업로드용) + app-release.apk (테스트 설치용)
+#             → Actions 실행 화면 하단 Artifacts 에서 다운로드
+#
+#  [선택] GitHub 저장소 Settings > Secrets and variables > Actions 에 아래를 등록하면
+#         워크플로가 자동으로 배포용 값으로 빌드한다.
+#    Secrets
+#      KEYSTORE_BASE64        : 업로드 키스토어(.jks) 파일을 base64 로 인코딩한 값
+#                               (터미널: base64 -i upload-keystore.jks | tr -d '\n')
+#      KEYSTORE_PASSWORD      : 키스토어 비밀번호
+#      KEY_ALIAS              : 키 별칭 (예: ttangradar)
+#      KEY_PASSWORD           : 키 비밀번호
+#      ADMOB_APP_ID           : ca-app-pub-################~##########
+#      ADMOB_BANNER_ID        : ca-app-pub-################/##########
+#      ADMOB_INTERSTITIAL_ID  : ca-app-pub-################/##########
+#    Variables
+#      FEED_URL               : https://databizexpert.github.io/ttang-radar/deals.json  (기본값과 동일)
+#      INTERSTITIAL_FREQUENCY : 3
+#
+#  ※ 키/광고 ID Secret 이 없어도 빌드는 성공한다.
+#    (debug 키로 서명 + Google 공식 테스트 광고 ID 사용 → Play 업로드 전 값 교체 필요)
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ttangradar-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Bundle & APK (JDK 17)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform 35 & build-tools 35.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          sdkmanager --list_installed
+
+      - name: Set up Gradle (with cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare release keystore (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "${KEYSTORE_BASE64}" ]; then
+            echo "::notice::Release keystore secret found. Building with the upload key."
+            printf '%s' "${KEYSTORE_BASE64}" | base64 --decode > upload-keystore.jks
+            printf 'storeFile=upload-keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "${KEYSTORE_PASSWORD}" "${KEY_ALIAS}" "${KEY_PASSWORD}" > keystore.properties
+            ls -la upload-keystore.jks
+          else
+            echo "::warning::KEYSTORE_BASE64 secret is not set. Release build will fall back to debug signing (NOT uploadable to Google Play)."
+          fi
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build release AAB and APK
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+          FEED_URL: ${{ vars.FEED_URL }}
+          INTERSTITIAL_FREQUENCY: ${{ vars.INTERSTITIAL_FREQUENCY }}
+        run: |
+          ./gradlew --no-daemon bundleRelease assembleRelease --stacktrace
+
+      - name: Verify build outputs
+        run: |
+          echo "=== AAB ==="
+          ls -la app/build/outputs/bundle/release/
+          echo "=== APK ==="
+          ls -la app/build/outputs/apk/release/
+          test -f app/build/outputs/bundle/release/app-release.aab
+          test -f app/build/outputs/apk/release/app-release.apk
+          sha256sum app/build/outputs/bundle/release/app-release.aab app/build/outputs/apk/release/app-release.apk \
+            | tee build-sha256.txt
+
+      - name: Upload release AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ttangradar-release-aab
+          path: |
+            app/build/outputs/bundle/release/*.aab
+            build-sha256.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ttangradar-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
