@@ -1,6 +1,6 @@
-# ✅ 땡처리 레이더 — 빌드 · 출시 체크리스트 (RELEASE_CHECKLIST)
+# ✅ 땡처리 — 빌드 · 출시 체크리스트 (RELEASE_CHECKLIST)
 
-> 대상: `com.monogrid.ttangradar` (땡처리 레이더 / TtangRadar) v1.0.0
+> 대상: `com.monogrid.ttangradar` (땡처리 / TtangRadar) v1.0.0
 > 작성: 2026-12-19 · 저장소: `databizexpert/ttang-radar` · GitHub Pages: `https://databizexpert.github.io/ttang-radar/`
 
 ---
@@ -9,7 +9,7 @@
 
 ### A-1. AdMob (Google AdMob 콘솔)
 - [ ] AdMob 계정 생성/로그인 (결제 프로필·세금 정보 등록)
-- [ ] **앱 추가**: Android · "Play 스토어에 앱이 게시되어 있지 않음" → 앱 이름 `땡처리 레이더`
+- [ ] **앱 추가**: Android · "Play 스토어에 앱이 게시되어 있지 않음" → 앱 이름 `땡처리`
 - [ ] **광고 단위 발급 2종**
   - [ ] 배너 — "배너" → `ADMOB_BANNER_ID`
   - [ ] 전면 — "전면 광고" → `ADMOB_INTERSTITIAL_ID`
@@ -91,12 +91,12 @@
 
 ### C-1. 앱 만들기
 - [ ] Play Console > **앱 만들기**
-  - 앱 이름: `땡처리 레이더` · 기본 언어: 한국어 · 앱/게임: 앱 · 무료
+  - 앱 이름: `땡처리` · 기본 언어: 한국어 · 앱/게임: 앱 · 무료
   - 선언(정책): 광고 포함 등 동의 체크
 
 ### C-2. 스토어 등록정보 (기본 언어: 한국어)
 `store-listing/store_description_ko.md` 의 문구를 그대로 사용
-- [ ] 앱 이름 `땡처리 레이더 - 숙소·항공·입장권 핫딜` (22자 ≤ 30)
+- [ ] 앱 이름 `땡처리 - 숙소·항공·입장권 핫딜` (22자 ≤ 30)
 - [ ] 간단한 설명 (54자 ≤ 80)
 - [ ] 자세한 설명 (1,876자 ≤ 4,000) — **알림/리포팅 설정 기능 포함**
 - [ ] 출시 노트 (210자)

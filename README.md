@@ -1,6 +1,6 @@
-# 📱 땡처리 레이더 (TtangRadar) — Android 앱 · Google Play 패키지
+# 📱 땡처리 (TtangRadar) — Android 앱 · Google Play 패키지
 
-> 「땡처리 레이더」 Android 앱 + Google AdMob 광고 수익 구조 + Google Play 스토어 등록용 패키지 일체
+> 「땡처리」 Android 앱 + Google AdMob 광고 수익 구조 + Google Play 스토어 등록용 패키지 일체
 > 패키지명: `com.monogrid.ttangradar` · 버전: 1.0.0 (versionCode 1) · minSdk 24 / targetSdk 35 · Kotlin 2.0.21 + Jetpack Compose(Material 3)
 
 ---

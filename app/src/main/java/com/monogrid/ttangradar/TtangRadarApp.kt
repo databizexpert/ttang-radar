@@ -6,7 +6,7 @@ import com.monogrid.ttangradar.notify.DealCheckScheduler
 import com.monogrid.ttangradar.notify.DealNotifier
 
 /**
- * 땡처리 레이더 Application.
+ * 땡처리 Application.
  * 앱 시작 시 Google Mobile Ads SDK(AdMob)를 1회 초기화한다.
  *
  * 참고: 광고 단위 ID 가 Google 공식 "테스트 ID"(기본값)이면

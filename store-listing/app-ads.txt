@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# app-ads.txt — 땡처리 레이더 (com.monogrid.ttangradar) AdMob 승인 판매자 파일
+# app-ads.txt — 땡처리 (com.monogrid.ttangradar) AdMob 승인 판매자 파일
 #
 # [게시 위치 — GitHub Pages · databizexpert/ttang-radar 저장소]
 #   · https://databizexpert.github.io/ttang-radar/app-ads.txt

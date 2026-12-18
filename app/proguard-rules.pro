@@ -1,4 +1,4 @@
-# 땡처리 레이더 (TtangRadar) R8/ProGuard 규칙
+# 땡처리 (TtangRadar) R8/ProGuard 규칙
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 

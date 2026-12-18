@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">땡처리 레이더</string>
+    <string name="app_name">땡처리</string>
 
     <!--
       광고 단위 ID 는 app/build.gradle.kts 에서 BuildConfig 로 주입합니다.

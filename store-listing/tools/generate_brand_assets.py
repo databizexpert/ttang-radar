@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-땡처리 레이더 (TtangRadar) 브랜드 에셋 생성 스크립트 (Python + Pillow)
+땡처리 (TtangRadar) 브랜드 에셋 생성 스크립트 (Python + Pillow)
 
 생성 파일
   · store-listing/images/icon_512.png                 512×512 고해상도 앱 아이콘
@@ -214,7 +214,7 @@ def build_feature_graphic(icon512):
     img.alpha_composite(ic, (54, 62))
     img = img.convert("RGB")
     d = ImageDraw.Draw(img, "RGBA")
-    d.text((206, 62), "땡처리 레이더", font=font(F_EXTRA, 68), fill=WHITE)
+    d.text((206, 62), "땡처리", font=font(F_EXTRA, 68), fill=WHITE)
     d.text((210, 156), "해외숙소·국내숙소·항공권·입장권 딜 한눈에", font=font(F_BOLD, 20), fill=(182, 186, 196))
 
     x = 210
@@ -334,7 +334,7 @@ def screenshot_shell(tab_index=0, tabs=None):
     header = vgradient(W, hh, NAVY_TOP, (35, 42, 53)).convert("RGB")
     img.paste(header, (0, 56))
     d = ImageDraw.Draw(img, "RGBA")
-    d.text((50, 100), "땡처리 레이더", font=font(F_EXTRA, 62), fill=WHITE)
+    d.text((50, 100), "땡처리", font=font(F_EXTRA, 62), fill=WHITE)
     d.text((52, 188), "해외·국내 숙소, 항공권, 입장권 핫딜을 한눈에 · 20개 딜", font=font(F_REG, 25), fill=(200, 204, 212))
     d.text((52, 232), "실시간 피드 · 12월 19일 09:41 업데이트", font=font(F_REG, 21), fill=(150, 156, 166))
     d.ellipse([W - 132, 110, W - 52, 190], fill=(255, 255, 255, 40))
